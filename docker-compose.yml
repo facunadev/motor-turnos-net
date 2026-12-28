@@ -1,0 +1,36 @@
+# Desarrollo y pruebas en tu computadora:
+#   docker compose up --build    la base y el sitio, en http://localhost:8080
+#   docker compose up -d base    solo la base, para usar "dotnet run" y "dotnet test"
+name: motor-turnos-net
+
+services:
+  base:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: turnos
+      POSTGRES_PASSWORD: turnos # Solo local: el puerto no se abre a la red.
+      POSTGRES_DB: turnos
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["datos:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U turnos -d turnos"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  sitio:
+    build: .
+    depends_on:
+      base: { condition: service_healthy }
+    env_file:
+      - { path: .env, required: false } # Opcional: las variables IA_* (ver .env.example).
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DATABASE_URL: postgres://turnos:turnos@base:5432/turnos
+      URL_BASE: http://localhost:8080
+    ports: ["127.0.0.1:8080:8080"]
+    # Permite usar un Ollama instalado en la computadora: IA_URL=http://host.docker.internal:11434/v1
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  datos:
