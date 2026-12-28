@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/ejemplos/">
+    <Project Path="ejemplos/Peluqueria/Peluqueria.csproj" />
+  </Folder>
+  <Folder Name="/evaluacion/">
+    <Project Path="evaluacion/Evaluacion.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MotorTurnos/MotorTurnos.csproj" />
+    <Project Path="src/SaludSync/SaludSync.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MotorTurnos.Pruebas/MotorTurnos.Pruebas.csproj" />
+    <Project Path="tests/SaludSync.Navegador/SaludSync.Navegador.csproj" />
+    <Project Path="tests/SaludSync.Pruebas/SaludSync.Pruebas.csproj" />
+  </Folder>
+</Solution>
