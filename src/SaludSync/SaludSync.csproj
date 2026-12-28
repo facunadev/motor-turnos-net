@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <Description>SaludSync: turnos médicos sobre el motor de turnos.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MotorTurnos\MotorTurnos.csproj" />
+  </ItemGroup>
+</Project>
